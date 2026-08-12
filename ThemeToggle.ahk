@@ -5,12 +5,12 @@
  * @author Melo (melo@meloprofessional.com)
  * @date 2026/08/12
  * @releasedate 2026/06/02
- * @version 1.2.0.0
+ * @version 1.2.0.100
  ***********************************************************************/
 
 AppName := "Theme Toggle"
 ;@Ahk2Exe-Let U_AppName = %A_PriorLine%
-AppVersion := "1.2.0.0"
+AppVersion := "1.2.0.100"
 ;@Ahk2Exe-Let U_Version = %A_PriorLine%
 AppDescription := "A fast Windows Theme toggle with scheduling option."
 ;@Ahk2Exe-AddResource .\resources\sun.ico, 209

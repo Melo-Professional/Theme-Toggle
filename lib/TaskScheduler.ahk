@@ -76,10 +76,12 @@ ManageThemeTask(action := "create", mode := "light", time24h := "06:30") {
         Action := taskDefinition.Actions.Create(ActionTypeExec)
         if (A_IsCompiled) {
             Action.Path := A_ScriptFullPath
-            Action.Arguments := "/" mode
+            ;Action.Arguments := "/" mode
+            Action.Arguments := "/check"
         } else {
             Action.Path := A_AhkPath
-            Action.Arguments := '"' A_ScriptFullPath '" /' mode
+            ;Action.Arguments := '"' A_ScriptFullPath '" /' mode
+            Action.Arguments := '"' A_ScriptFullPath '" /check'
         }
 
         try {

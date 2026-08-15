@@ -3,14 +3,14 @@
 /************************************************************************
  * @description A fast Windows Theme toggle with scheduling option.
  * @author Melo (melo@meloprofessional.com)
- * @date 2026/08/12
+ * @date 2026/08/15
  * @releasedate 2026/06/02
- * @version 1.2.0.100
+ * @version 1.2.2.0
  ***********************************************************************/
 
 AppName := "Theme Toggle"
 ;@Ahk2Exe-Let U_AppName = %A_PriorLine%
-AppVersion := "1.2.0.100"
+AppVersion := "1.2.2.0"
 ;@Ahk2Exe-Let U_Version = %A_PriorLine%
 AppDescription := "A fast Windows Theme toggle with scheduling option."
 ;@Ahk2Exe-AddResource .\resources\sun.ico, 209
@@ -49,16 +49,21 @@ KeyHistory(0)
 ;@region Includes
 #Include *i <_CompilerDirectives>
 #Include *i <_Backup>
+#Include *i <_HelperFuncs>
 #Include *i <_Config&Vars>
-#Include *i <_MsgBoxCustom>
 #Include *i <_SaveSettings>
 #Include *i <_MessageManager>
+;#Include *i <_TrayIconHandler>
 #Include *i <_Theme>
 ;#Include *i <_FrostedTheme>
 #Include *i <_TitleBar>
+#Include *i <_GuiTracker>
+;#Include *i <_ModernSlider>
+;#Include *i <_Color_Picker_Dialog>
+;#Include *i <_HotkeysRecorder>
+;#Include *i <_ODColors>
 ;#Include *i <_OSDCustom>
 #Include *i <_AutoUpdater>
-;#Include *i <_Color_Picker_Dialog>
 #Include *i <_SplashScreen>
 #Include *i <_About>
 ;#Include *i <_Help>
@@ -72,11 +77,9 @@ KeyHistory(0)
 
 ;@region Startup
 ; TRAY ICON + MENU
-StartMenu()
-Menu_Custom()
-if IsSet(StartAutoUpdater) {
-	%"StartAutoUpdater"%()
-}
+IsFunctionDefined("StartMenu")			? %"StartMenu"%()			: ""
+IsFunctionDefined("Menu_Custom")		? %"Menu_Custom"%()			: ""
+IsFunctionDefined("StartAutoUpdater")	? %"StartAutoUpdater"%()	: ""
 ;@endregion
 
 ;@region Instances
@@ -86,8 +89,15 @@ global InstanceExists := (DllCall("GetLastError") == 183)
 
 ; Handle incoming arguments immediately
 if (A_Args.Length > 0) {
+
+	for arg in A_Args {
+		if RegExMatch(arg, "i)^--signal-update-success=(.+)$", &match) {
+			return
+		}
+	}
+
     arg := StrLower(A_Args[1])
-    
+
     if (arg == "/check") {
         ; This handles logon calculations
         targetMode := GetCurrentTargetMode() ; Returns 1 for Light, 0 for Dark
@@ -112,14 +122,8 @@ if (InstanceExists) {
 }
 ;@endregion
 
-; SPLASHSCREEN
-if (A_Args.Length == 0) {
-    if IsSet(SplashScreen){
-    ;    SplashScreen("Banner", false)       ; show banner and wait
-    ;    sleep(5000)
-    ;    SplashScreen()                      ; shows default / destroys
-        SplashScreen("Icon")                ; show icon and destroys
-    }
+if !A_Args.Length && IsSet(SplashScreen) {
+    SplashScreen("Icon")
 }
 
 ;@endregion

@@ -3,14 +3,14 @@
 /************************************************************************
  * @description A fast Windows Theme toggle with scheduling option.
  * @author Melo (melo@meloprofessional.com)
- * @date 2026/08/15
+ * @date 2026/08/19
  * @releasedate 2026/06/02
- * @version 1.2.2.0
+ * @version 1.2.3.100
  ***********************************************************************/
 
 AppName := "Theme Toggle"
 ;@Ahk2Exe-Let U_AppName = %A_PriorLine%
-AppVersion := "1.2.2.0"
+AppVersion := "1.2.3.100"
 ;@Ahk2Exe-Let U_Version = %A_PriorLine%
 AppDescription := "A fast Windows Theme toggle with scheduling option."
 ;@Ahk2Exe-AddResource .\resources\sun.ico, 209
@@ -36,6 +36,7 @@ Persistent()
 SetWorkingDir(A_ScriptDir)
 A_AllowMainWindow := 0
 A_IconHidden := true
+A_MenuMaskKey := "vkFF"
 ; --- Optimization Settings ---
 ;ProcessSetPriority("High")
 ListLines(False)
@@ -44,14 +45,12 @@ KeyHistory(0)
 ;A_HotkeyInterval := 1000
 ;@endregion
 
-;backupMode := "AppVersionAndMinutes"
-
 ;@region Includes
 #Include *i <_CompilerDirectives>
 #Include *i <_Backup>
-#Include *i <_HelperFuncs>
-#Include *i <_Config&Vars>
 #Include *i <_SaveSettings>
+#Include *i <_Config&Vars>
+#Include *i <_HelperFuncs>
 #Include *i <_MessageManager>
 ;#Include *i <_TrayIconHandler>
 #Include *i <_Theme>
@@ -65,6 +64,7 @@ KeyHistory(0)
 ;#Include *i <_OSDCustom>
 #Include *i <_AutoUpdater>
 #Include *i <_SplashScreen>
+;#Include *i <_SplashOSD>
 #Include *i <_About>
 ;#Include *i <_Help>
 #Include *i <_Menu>
@@ -73,13 +73,6 @@ KeyHistory(0)
 #Include <Menu_Custom>
 #Include <TaskScheduler>
 #Include <TaskScheduleGui>
-;@endregion
-
-;@region Startup
-; TRAY ICON + MENU
-IsFunctionDefined("StartMenu")			? %"StartMenu"%()			: ""
-IsFunctionDefined("Menu_Custom")		? %"Menu_Custom"%()			: ""
-IsFunctionDefined("StartAutoUpdater")	? %"StartAutoUpdater"%()	: ""
 ;@endregion
 
 ;@region Instances
@@ -122,10 +115,19 @@ if (InstanceExists) {
 }
 ;@endregion
 
-if !A_Args.Length && IsSet(SplashScreen) {
-    SplashScreen("Icon")
+;@region Startup
+if !A_Args.Length {
+	if IsSet(SplashScreen) {
+	    SplashScreen()
+	} else if isSet(SplashScreenOSD) {
+		SplashScreenOSD()
+	}
 }
 
+IsSet(StartMenu) ? StartMenu() : 0
+IsSet(Menu_Custom) ? Menu_Custom() : 0
+IsSet(StartAutoUpdater) ? StartAutoUpdater() : 0
+;@endregion
 ;@endregion
 
 
@@ -227,5 +229,5 @@ ExitCleanup(*) {
 ;ShowScheduleGUI()
 ;^p::Reload()
 
-if IsSet(FirstRun) && FirstRun
+if IsSet(FirstRun) && FirstRun && !A_Args.Length
     ShowScheduleGUI()

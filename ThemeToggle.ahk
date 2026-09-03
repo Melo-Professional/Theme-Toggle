@@ -3,14 +3,14 @@
 /************************************************************************
  * @description A fast Windows Theme toggle with scheduling option.
  * @author Melo (melo@meloprofessional.com)
- * @date 2026/08/19
+ * @date 2026/09/03
  * @releasedate 2026/06/02
- * @version 1.2.3.100
+ * @version 1.2.3.103
  ***********************************************************************/
 
 AppName := "Theme Toggle"
 ;@Ahk2Exe-Let U_AppName = %A_PriorLine%
-AppVersion := "1.2.3.100"
+AppVersion := "1.2.3.103"
 ;@Ahk2Exe-Let U_Version = %A_PriorLine%
 AppDescription := "A fast Windows Theme toggle with scheduling option."
 ;@Ahk2Exe-AddResource .\resources\sun.ico, 209
@@ -212,7 +212,7 @@ UpdateIcon(newTheme := "") {
     } else if (A_IsCompiled && mode == "moon"){
         TraySetIcon(A_ScriptFullPath, -210, true)
     } else {
-    TraySetIcon(A_ScriptDir . "\assets\images\" . mode . ".ico",, true)
+    TraySetIcon(A_ScriptDir . "\resources\" . mode . ".ico",, true)
     }
 }
 

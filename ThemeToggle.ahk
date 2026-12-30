@@ -3,14 +3,14 @@
 /************************************************************************
  * @description A fast Windows Theme toggle with scheduling option.
  * @author Melo (melo@meloprofessional.com)
- * @date 2026/09/03
+ * @date 2026/12/30
  * @releasedate 2026/06/02
- * @version 1.2.3.103
+ * @version 1.2.3.105
  ***********************************************************************/
 
 AppName := "Theme Toggle"
 ;@Ahk2Exe-Let U_AppName = %A_PriorLine%
-AppVersion := "1.2.3.103"
+AppVersion := "1.2.3.105"
 ;@Ahk2Exe-Let U_Version = %A_PriorLine%
 AppDescription := "A fast Windows Theme toggle with scheduling option."
 ;@Ahk2Exe-AddResource .\resources\sun.ico, 209
@@ -18,12 +18,6 @@ AppDescription := "A fast Windows Theme toggle with scheduling option."
 ;@endregion
 
 ;@region TODO
-/*
-single autostart
-shell:startup when compiled is working?
-menu autostart?
-frosted windows?
-*/
 ;@endregion
 
 ;_bkpMode := "AppVersionAndMinutes"
